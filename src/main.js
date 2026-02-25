@@ -57,7 +57,7 @@ const earthGeometry = new THREE.SphereGeometry(3, 50, 50);
 const textureLoaderEarth = new THREE.TextureLoader();
 const earthMaterial = new THREE.MeshStandardMaterial({map: textureLoaderEarth.load(earth_skin)});
 const earth = new THREE.Mesh(earthGeometry, earthMaterial);
-earth.position.x = 15;
+earth.position.x = 25;
 earth.castShadow = true;
 earth.receiveShadow = true;
 earthOrbit.add(earth);
@@ -65,14 +65,14 @@ earthOrbit.add(earth);
 
 //MOON CREATION
 const moonOrbit = new THREE.Group(); //Moon orbit creation
-moonOrbit.position.x = 15;
+moonOrbit.position.x = 25;
 earthOrbit.add(moonOrbit);
 
 const moonGeometry = new THREE.SphereGeometry(1, 50, 50);
 const textureLoaderMoon = new THREE.TextureLoader();
 const moonMaterial = new THREE.MeshStandardMaterial({map: textureLoaderMoon.load(moon_skin)});
 const moon = new THREE.Mesh(moonGeometry, moonMaterial);
-moon.position.x = 4;
+moon.position.x = 7;
 moon.castShadow = true;
 moon.receiveShadow = true;
 moonOrbit.add(moon);
