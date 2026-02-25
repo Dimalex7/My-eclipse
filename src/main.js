@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 
 import sun_skin from '../public/sun.jpg';
 import earth_skin from '../public/earth.jpg';
+import moon_skin from '../public/moon.jpg'
 import stars2 from '../public/stars2.png';
 
 
@@ -49,7 +50,7 @@ pointLight.castShadow = true;
 
 
 //EARTH CREATION
-const earthOrbit = new THREE.Group(); //Orbit creation
+const earthOrbit = new THREE.Group(); //Earth orbit creation
 scene.add(earthOrbit);
 
 const earthGeometry = new THREE.SphereGeometry(3, 50, 50);
@@ -62,13 +63,32 @@ earth.receiveShadow = true;
 earthOrbit.add(earth);
 
 
+//MOON CREATION
+const moonOrbit = new THREE.Group(); //Moon orbit creation
+moonOrbit.position.x = 15;
+earthOrbit.add(moonOrbit);
+
+const moonGeometry = new THREE.SphereGeometry(1, 50, 50);
+const textureLoaderMoon = new THREE.TextureLoader();
+const moonMaterial = new THREE.MeshStandardMaterial({map: textureLoaderMoon.load(moon_skin)});
+const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+moon.position.x = 4;
+moon.castShadow = true;
+moon.receiveShadow = true;
+moonOrbit.add(moon);
+
 //Animation loop
 function animate() {
     requestAnimationFrame(animate);
     
     //Planet movement
-    earthOrbit.rotation.y += 0.01;
-    earth.rotation.y += 0.05;
+    earthOrbit.rotation.y += 0.005;
+    earth.rotation.y += 0.02;
+
+    moonOrbit.rotation.y += 0.03;
+    moon.rotation.y += 0.01;
+
+    sun.rotation.y += 0.002;
     
     renderer.render(scene, camera);
 }
